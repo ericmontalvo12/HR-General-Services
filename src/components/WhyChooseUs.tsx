@@ -2,84 +2,67 @@
 
 import AnimateOnScroll from "./AnimateOnScroll";
 import SectionHeading from "./SectionHeading";
-import {
-  HiOutlineShieldCheck,
-  HiOutlineChatAlt2,
-  HiOutlineClock,
-  HiOutlineSparkles,
-  HiOutlineHome,
-  HiOutlineCurrencyDollar,
-} from "react-icons/hi";
+import { HiOutlineCheck } from "react-icons/hi2";
 
 const benefits = [
   {
-    icon: HiOutlineShieldCheck,
     title: "Professional Workmanship",
     description:
-      "Our skilled team delivers superior quality on every project, backed by years of experience and industry best practices.",
+      "Licensed, experienced crews who take pride in precision — no shortcuts, no callbacks.",
   },
   {
-    icon: HiOutlineChatAlt2,
     title: "Honest Communication",
     description:
-      "We keep you informed every step of the way with transparent pricing, timelines, and progress updates.",
+      "Transparent pricing, clear timelines, and weekly updates. You always know where your project stands.",
   },
   {
-    icon: HiOutlineClock,
-    title: "On-Time Project Execution",
+    title: "On-Time Delivery",
     description:
-      "We respect your time and stick to agreed-upon schedules, completing projects on time without sacrificing quality.",
+      "98% of our projects finish on schedule. We respect your time because we know life doesn't pause for renovations.",
   },
   {
-    icon: HiOutlineSparkles,
     title: "Clean Job Sites",
     description:
-      "We treat your home with respect, maintaining a clean and organized workspace throughout the entire project.",
+      "We clean up daily — not just at the end. Your home stays livable throughout the project.",
   },
   {
-    icon: HiOutlineHome,
-    title: "Residential Project Expertise",
+    title: "Residential Specialists",
     description:
-      "Specialized in residential work — we understand homes, homeowners, and what it takes to create beautiful living spaces.",
+      "Homes are all we do. We understand the nuances of living spaces — not commercial buildings.",
   },
   {
-    icon: HiOutlineCurrencyDollar,
     title: "Free Estimates",
     description:
-      "Get a detailed, no-obligation estimate for your project. We believe in fair, upfront pricing with no hidden fees.",
+      "Detailed, no-obligation quotes with clear line items. Know exactly what you're paying for before we start.",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
     <section className="section-padding relative overflow-hidden">
-      {/* Accent glows */}
-      <div className="absolute top-1/2 left-0 w-64 h-64 bg-gold-500/[0.03] rounded-full blur-[100px] -translate-y-1/2" />
-      <div className="absolute top-1/2 right-0 w-64 h-64 bg-gold-500/[0.03] rounded-full blur-[100px] -translate-y-1/2" />
-
       <div className="container-max relative z-10">
         <SectionHeading
-          subtitle="Why Choose Us"
-          title="The HR General Services Difference"
-          description="We go beyond building — we build trust. Here's why homeowners choose us for their most important investment."
+          label="Why Us"
+          title="The kind of contractor you wish you'd found sooner."
+          description="We've built our reputation on doing what others promise but rarely deliver."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
           {benefits.map((benefit, index) => (
-            <AnimateOnScroll key={benefit.title} delay={index * 0.1}>
-              <div className="flex gap-5 group">
-                <div className="flex-shrink-0">
-                  <div className="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-600/20 flex items-center justify-center group-hover:bg-gold-500/20 group-hover:border-gold-500/40 group-hover:shadow-gold transition-all duration-500">
-                    <benefit.icon className="w-7 h-7 text-gold-500" />
+            <AnimateOnScroll key={benefit.title} delay={index * 0.08}>
+              <div className="group">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex-shrink-0 mt-0.5 w-6 h-6 rounded-md bg-gold-500/10 border border-gold-600/15 flex items-center justify-center group-hover:bg-gold-500/20 group-hover:border-gold-500/30 transition-all duration-300">
+                    <HiOutlineCheck className="w-3.5 h-3.5 text-gold-500" />
                   </div>
-                </div>
-                <div>
-                  <h3 className="text-white font-semibold text-lg mb-2 group-hover:text-gold-500 transition-colors duration-300">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    {benefit.description}
-                  </p>
+                  <div>
+                    <h3 className="text-white font-semibold text-[15px] mb-1.5 group-hover:text-gold-400 transition-colors duration-300">
+                      {benefit.title}
+                    </h3>
+                    <p className="text-neutral-500 text-sm leading-relaxed">
+                      {benefit.description}
+                    </p>
+                  </div>
                 </div>
               </div>
             </AnimateOnScroll>

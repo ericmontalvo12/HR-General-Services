@@ -11,70 +11,69 @@ const projects = [
   {
     title: "Modern Kitchen Transformation",
     category: "Kitchen",
-    description: "Complete kitchen remodel with custom cabinetry and quartz countertops",
-    gradient: "from-amber-900/40 via-charcoal to-charcoal-100",
+    description: "Custom white oak cabinetry, waterfall quartz island, and recessed lighting throughout.",
+    gradient: "from-amber-900/30 via-charcoal-50 to-charcoal-100",
   },
   {
     title: "Luxury Bathroom Retreat",
     category: "Bathroom",
-    description: "Spa-inspired bathroom with walk-in shower and premium tile work",
-    gradient: "from-yellow-900/30 via-charcoal to-charcoal-100",
+    description: "Floor-to-ceiling porcelain tile, frameless glass walk-in, and heated flooring.",
+    gradient: "from-sky-900/20 via-charcoal-50 to-charcoal-100",
   },
   {
-    title: "Hardwood Flooring Install",
+    title: "Whole-Home Hardwood",
     category: "Flooring",
-    description: "Whole-home hardwood flooring installation with seamless transitions",
-    gradient: "from-orange-900/30 via-charcoal to-charcoal-100",
+    description: "2,400 sq ft of white oak hardwood with seamless transitions across three levels.",
+    gradient: "from-orange-900/20 via-charcoal-50 to-charcoal-100",
   },
   {
-    title: "Whole-Home Interior Paint",
+    title: "Complete Interior Repaint",
     category: "Painting",
-    description: "Complete interior repaint with designer color consultation",
-    gradient: "from-stone-800/50 via-charcoal to-charcoal-100",
+    description: "Designer color consultation, full prep, and premium low-VOC paint throughout.",
+    gradient: "from-stone-700/30 via-charcoal-50 to-charcoal-100",
   },
   {
-    title: "Exterior Renovation",
+    title: "Curb Appeal Overhaul",
     category: "Exterior",
-    description: "Full exterior update including siding, paint, and landscaping accents",
-    gradient: "from-emerald-900/20 via-charcoal to-charcoal-100",
+    description: "New siding, exterior paint, updated trim, and landscaping accents.",
+    gradient: "from-emerald-900/20 via-charcoal-50 to-charcoal-100",
   },
   {
     title: "Chef's Kitchen Upgrade",
     category: "Kitchen",
-    description: "Gourmet kitchen with professional appliances and island seating",
-    gradient: "from-amber-800/30 via-charcoal to-charcoal-100",
+    description: "Professional appliance suite, butcher block prep station, and custom pantry storage.",
+    gradient: "from-yellow-900/20 via-charcoal-50 to-charcoal-100",
   },
 ];
 
 export default function Projects() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [active, setActive] = useState("All");
 
-  const filtered =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
+  const filtered = active === "All"
+    ? projects
+    : projects.filter((p) => p.category === active);
 
   return (
     <section id="projects" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-100/20 to-charcoal" />
+      <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-50/30 to-charcoal" />
 
       <div className="container-max relative z-10">
         <SectionHeading
-          subtitle="Featured Projects"
-          title="Our Recent Work"
-          description="Explore our portfolio of residential construction and remodeling projects. Each project reflects our commitment to quality and craftsmanship."
+          label="Projects"
+          title="See the work. Judge the results."
+          description="Every project in our portfolio is a real home, a real family, and a real transformation. Here's a sample of what we do."
         />
 
-        {/* Filter tabs */}
-        <AnimateOnScroll className="flex flex-wrap justify-center gap-3 mb-12">
+        {/* Filter pills */}
+        <AnimateOnScroll className="flex flex-wrap justify-center gap-2 mb-12">
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                activeCategory === cat
-                  ? "bg-gold-gradient text-black shadow-gold"
-                  : "bg-charcoal-50 text-gray-400 border border-gold-600/10 hover:border-gold-600/30 hover:text-gold-500"
+              onClick={() => setActive(cat)}
+              className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+                active === cat
+                  ? "bg-gold-gradient text-charcoal shadow-gold-sm"
+                  : "bg-white/[0.04] text-neutral-500 border border-white/[0.06] hover:border-white/[0.12] hover:text-neutral-300"
               }`}
             >
               {cat}
@@ -82,49 +81,54 @@ export default function Projects() {
           ))}
         </AnimateOnScroll>
 
-        {/* Project grid */}
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Grid */}
+        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <motion.div
                 key={project.title}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
+                exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
                 className="group cursor-pointer"
               >
-                <div className="card-dark overflow-hidden">
-                  {/* Image placeholder */}
-                  <div className={`aspect-[4/3] bg-gradient-to-br ${project.gradient} relative overflow-hidden`}>
+                <div className="card-glass card-glass-hover overflow-hidden">
+                  {/* Image area */}
+                  <div
+                    className={`aspect-[3/2] bg-gradient-to-br ${project.gradient} relative overflow-hidden`}
+                  >
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <svg viewBox="0 0 60 60" className="w-16 h-16 mx-auto mb-2 opacity-30" fill="none">
-                          <rect x="5" y="20" width="50" height="35" rx="2" stroke="#D4A843" strokeWidth="1.5" />
-                          <circle cx="20" cy="32" r="5" stroke="#D4A843" strokeWidth="1.5" />
-                          <path d="M5 45L20 35L35 42L55 28V55H5V45Z" fill="rgba(212,168,67,0.15)" stroke="#D4A843" strokeWidth="1" />
+                      <div className="text-center opacity-40 group-hover:opacity-60 transition-opacity">
+                        <svg viewBox="0 0 48 48" className="w-10 h-10 mx-auto mb-1" fill="none">
+                          <rect x="4" y="14" width="40" height="30" rx="2" stroke="#D4A843" strokeWidth="1.2" />
+                          <circle cx="16" cy="26" r="4" stroke="#D4A843" strokeWidth="1.2" />
+                          <path d="M4 36L16 28L28 34L44 22V44H4V36Z" fill="rgba(212,168,67,0.1)" stroke="#D4A843" strokeWidth="0.8" />
                         </svg>
-                        <p className="text-gold-600/40 text-xs">Project Photo</p>
+                        <p className="text-gold-600/60 text-[10px]">Project Photo</p>
                       </div>
                     </div>
+
                     {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                      <span className="text-gold-500 font-semibold text-sm border border-gold-500/50 rounded-full px-5 py-2">
-                        View Project
+                    <div className="absolute inset-0 bg-charcoal/70 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center">
+                      <span className="text-gold-400 text-xs font-medium border border-gold-500/40 rounded-full px-4 py-1.5 backdrop-blur-sm">
+                        View Details
                       </span>
                     </div>
                   </div>
 
                   {/* Info */}
-                  <div className="p-5">
-                    <span className="text-gold-500 text-xs font-semibold tracking-wider uppercase">
+                  <div className="p-4">
+                    <span className="text-gold-500/70 text-[10px] font-semibold tracking-[0.15em] uppercase">
                       {project.category}
                     </span>
-                    <h3 className="text-white font-semibold mt-1 mb-2 group-hover:text-gold-500 transition-colors">
+                    <h3 className="text-white font-semibold text-sm mt-1 mb-1.5 group-hover:text-gold-400 transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-gray-400 text-sm">{project.description}</p>
+                    <p className="text-neutral-500 text-xs leading-relaxed">
+                      {project.description}
+                    </p>
                   </div>
                 </div>
               </motion.div>

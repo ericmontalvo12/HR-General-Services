@@ -3,27 +3,29 @@
 import AnimateOnScroll from "./AnimateOnScroll";
 
 interface SectionHeadingProps {
-  subtitle: string;
+  label: string;
   title: string;
   description?: string;
+  align?: "center" | "left";
 }
 
 export default function SectionHeading({
-  subtitle,
+  label,
   title,
   description,
+  align = "center",
 }: SectionHeadingProps) {
+  const alignment = align === "center" ? "text-center items-center" : "text-left items-start";
+
   return (
-    <AnimateOnScroll className="text-center mb-16">
-      <span className="text-gold-500 font-semibold text-sm tracking-[0.2em] uppercase">
-        {subtitle}
+    <AnimateOnScroll className={`flex flex-col ${alignment} mb-16 lg:mb-20`}>
+      <span className="section-label">
+        <span className="divider-gold" />
+        {label}
       </span>
-      <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 text-white">
-        {title}
-      </h2>
-      <div className="section-divider mb-6" />
+      <h2 className="section-title">{title}</h2>
       {description && (
-        <p className="text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
+        <p className={`section-desc ${align === "center" ? "mx-auto" : ""}`}>
           {description}
         </p>
       )}

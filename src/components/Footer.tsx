@@ -11,8 +11,8 @@ const quickLinks = [
 const serviceLinks = [
   "Kitchen Remodeling",
   "Bathroom Remodeling",
-  "Flooring Installation",
-  "Painting Services",
+  "Flooring",
+  "Painting",
   "Drywall & Finishing",
   "Roofing",
   "General Renovations",
@@ -20,55 +20,52 @@ const serviceLinks = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-gold-600/10">
-      {/* Gold accent line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent" />
-
-      <div className="container-max section-padding pb-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <footer className="relative border-t border-white/[0.04]">
+      <div className="container-max py-16 px-5 sm:px-8 lg:px-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-10 h-10 rounded-lg bg-gold-gradient flex items-center justify-center font-display font-bold text-black text-base">
+          <div>
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="w-8 h-8 rounded-lg bg-gold-gradient flex items-center justify-center font-display font-bold text-charcoal text-[11px]">
                 HR
               </div>
               <div>
-                <div className="font-display font-bold gold-text text-lg leading-tight">
+                <p className="text-sm font-semibold text-white leading-tight">
                   HR General Services
-                </div>
-                <div className="text-[10px] tracking-[0.15em] text-gold-600 uppercase">
+                </p>
+                <p className="text-[9px] tracking-[0.1em] text-neutral-600 uppercase">
                   Construction & Remodeling
-                </div>
+                </p>
               </div>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Premium residential construction and remodeling services. Trusted
-              by homeowners for quality craftsmanship and reliable service.
+            <p className="text-neutral-500 text-xs leading-relaxed mb-5 max-w-[240px]">
+              Premium residential construction and remodeling. Trusted by
+              homeowners for quality craftsmanship and honest service.
             </p>
-            <div className="flex gap-3">
-              {["Facebook", "Instagram", "Google"].map((social) => (
+            <div className="flex gap-2">
+              {["Fb", "Ig", "G"].map((s) => (
                 <a
-                  key={social}
+                  key={s}
                   href="#"
-                  className="w-9 h-9 rounded-lg bg-charcoal-50 border border-gold-600/10 flex items-center justify-center text-gray-500 hover:text-gold-500 hover:border-gold-500/30 transition-all duration-300 text-xs font-semibold"
+                  className="w-7 h-7 rounded-md bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-neutral-600 text-[9px] font-semibold hover:text-gold-500 hover:border-gold-500/20 transition-all duration-200"
                 >
-                  {social[0]}
+                  {s}
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Links */}
           <div>
-            <h4 className="text-white font-semibold mb-5 text-sm uppercase tracking-wider">
-              Quick Links
+            <h4 className="text-xs font-semibold text-neutral-400 uppercase tracking-[0.12em] mb-4">
+              Navigation
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-gray-400 hover:text-gold-500 transition-colors duration-300 text-sm"
+                    className="text-neutral-500 text-sm hover:text-white transition-colors duration-200"
                   >
                     {link.label}
                   </a>
@@ -79,17 +76,17 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-white font-semibold mb-5 text-sm uppercase tracking-wider">
+            <h4 className="text-xs font-semibold text-neutral-400 uppercase tracking-[0.12em] mb-4">
               Services
             </h4>
-            <ul className="space-y-3">
-              {serviceLinks.map((service) => (
-                <li key={service}>
+            <ul className="space-y-2.5">
+              {serviceLinks.map((s) => (
+                <li key={s}>
                   <a
                     href="#services"
-                    className="text-gray-400 hover:text-gold-500 transition-colors duration-300 text-sm"
+                    className="text-neutral-500 text-sm hover:text-white transition-colors duration-200"
                   >
-                    {service}
+                    {s}
                   </a>
                 </li>
               ))}
@@ -98,63 +95,41 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-white font-semibold mb-5 text-sm uppercase tracking-wider">
-              Contact Us
+            <h4 className="text-xs font-semibold text-neutral-400 uppercase tracking-[0.12em] mb-4">
+              Contact
             </h4>
-            <ul className="space-y-4 text-sm">
-              <li>
-                <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">
-                  Phone
-                </p>
-                <a
-                  href="tel:+15551234567"
-                  className="text-gray-300 hover:text-gold-500 transition-colors"
-                >
+            <div className="space-y-3 text-sm">
+              <div>
+                <p className="text-neutral-600 text-[10px] uppercase tracking-wider mb-0.5">Phone</p>
+                <a href="tel:+15551234567" className="text-neutral-400 hover:text-white transition-colors">
                   (555) 123-4567
                 </a>
-              </li>
-              <li>
-                <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">
-                  Email
-                </p>
-                <a
-                  href="mailto:info@hrgeneralservices.com"
-                  className="text-gray-300 hover:text-gold-500 transition-colors"
-                >
+              </div>
+              <div>
+                <p className="text-neutral-600 text-[10px] uppercase tracking-wider mb-0.5">Email</p>
+                <a href="mailto:info@hrgeneralservices.com" className="text-neutral-400 hover:text-white transition-colors">
                   info@hrgeneralservices.com
                 </a>
-              </li>
-              <li>
-                <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">
-                  Service Area
-                </p>
-                <p className="text-gray-300">
-                  Greater Metro Area &<br />
-                  Surrounding Communities
-                </p>
-              </li>
-            </ul>
+              </div>
+              <div>
+                <p className="text-neutral-600 text-[10px] uppercase tracking-wider mb-0.5">Service Area</p>
+                <p className="text-neutral-400">Greater Metro Area</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-gold-600/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-sm">
-            &copy; {new Date().getFullYear()} HR General Services. All rights
-            reserved.
+        {/* Bottom */}
+        <div className="pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p className="text-neutral-600 text-xs">
+            &copy; {new Date().getFullYear()} HR General Services. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm">
-            <a
-              href="#"
-              className="text-gray-500 hover:text-gold-500 transition-colors"
-            >
-              Privacy Policy
+          <div className="flex gap-5 text-xs">
+            <a href="#" className="text-neutral-600 hover:text-neutral-400 transition-colors">
+              Privacy
             </a>
-            <a
-              href="#"
-              className="text-gray-500 hover:text-gold-500 transition-colors"
-            >
-              Terms of Service
+            <a href="#" className="text-neutral-600 hover:text-neutral-400 transition-colors">
+              Terms
             </a>
           </div>
         </div>

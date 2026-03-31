@@ -2,41 +2,31 @@
 
 import AnimateOnScroll from "./AnimateOnScroll";
 import SectionHeading from "./SectionHeading";
-import {
-  HiOutlineChatBubbleLeftRight,
-  HiOutlineCalculator,
-  HiOutlineWrenchScrewdriver,
-  HiOutlineCheckCircle,
-} from "react-icons/hi2";
 
 const steps = [
   {
-    icon: HiOutlineChatBubbleLeftRight,
-    step: "01",
+    num: "01",
     title: "Consultation",
     description:
-      "We start with a free consultation to understand your vision, needs, and budget for your home project.",
+      "Tell us what you're dreaming of. We visit your home, listen to your goals, and help you see what's possible.",
   },
   {
-    icon: HiOutlineCalculator,
-    step: "02",
+    num: "02",
     title: "Estimate",
     description:
-      "Receive a detailed, transparent estimate with clear scope, timeline, and pricing — no surprises.",
+      "Receive a detailed, line-by-line quote with clear scope, materials, timeline, and pricing. No hidden fees.",
   },
   {
-    icon: HiOutlineWrenchScrewdriver,
-    step: "03",
+    num: "03",
     title: "Build & Remodel",
     description:
-      "Our skilled team gets to work, keeping you informed with regular updates and maintaining a clean site.",
+      "Our crew gets to work — keeping you updated, the site clean, and the project on schedule every step of the way.",
   },
   {
-    icon: HiOutlineCheckCircle,
-    step: "04",
+    num: "04",
     title: "Final Walkthrough",
     description:
-      "We walk through every detail together to ensure your complete satisfaction before the project is done.",
+      "We walk through every detail together. You don't sign off until you're completely satisfied with the result.",
   },
 ];
 
@@ -45,35 +35,33 @@ export default function Process() {
     <section className="section-padding relative overflow-hidden">
       <div className="container-max relative z-10">
         <SectionHeading
-          subtitle="Our Process"
-          title="Simple, Transparent, Reliable"
-          description="We've streamlined our process to make your remodeling experience as smooth and stress-free as possible."
+          label="How It Works"
+          title="Four steps. Zero surprises."
+          description="We've simplified the remodeling process so you can focus on the exciting part — watching your home transform."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((item, index) => (
-            <AnimateOnScroll key={item.step} delay={index * 0.15}>
-              <div className="relative text-center group">
-                {/* Connector line */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {steps.map((step, index) => (
+            <AnimateOnScroll key={step.num} delay={index * 0.12}>
+              <div className="relative group">
+                {/* Connector line on desktop */}
                 {index < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-10 left-[60%] w-[80%] h-px bg-gradient-to-r from-gold-600/30 to-transparent" />
+                  <div className="hidden lg:block absolute top-5 left-[calc(50%+24px)] w-[calc(100%-48px)] h-px bg-gradient-to-r from-gold-600/20 to-transparent" />
                 )}
 
-                {/* Icon circle */}
-                <div className="relative inline-flex mb-6">
-                  <div className="w-20 h-20 rounded-2xl bg-gold-500/10 border border-gold-600/20 flex items-center justify-center group-hover:bg-gold-500/15 group-hover:border-gold-500/40 group-hover:shadow-gold transition-all duration-500">
-                    <item.icon className="w-9 h-9 text-gold-500" />
+                {/* Step number */}
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-gold-gradient flex items-center justify-center text-charcoal text-xs font-bold shadow-gold-sm">
+                    {step.num}
                   </div>
-                  <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-gold-gradient flex items-center justify-center text-black text-xs font-bold">
-                    {item.step}
-                  </div>
+                  <div className="divider-gold flex-1 opacity-30 lg:hidden" />
                 </div>
 
-                <h3 className="text-white font-semibold text-lg mb-2">
-                  {item.title}
+                <h3 className="text-white font-semibold text-base mb-2">
+                  {step.title}
                 </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">
-                  {item.description}
+                <p className="text-neutral-500 text-sm leading-relaxed">
+                  {step.description}
                 </p>
               </div>
             </AnimateOnScroll>
