@@ -7,26 +7,22 @@ const steps = [
   {
     num: "01",
     title: "Consultation",
-    description:
-      "Tell us what you're dreaming of. We visit your home, listen to your goals, and help you see what's possible.",
+    body: "Tell us what you're dreaming of. We visit your home, listen to your goals, and map out what's possible.",
   },
   {
     num: "02",
     title: "Estimate",
-    description:
-      "Receive a detailed, line-by-line quote with clear scope, materials, timeline, and pricing. No hidden fees.",
+    body: "Receive a detailed, line-by-line quote — clear scope, materials, timeline, and pricing. No hidden fees.",
   },
   {
     num: "03",
     title: "Build & Remodel",
-    description:
-      "Our crew gets to work — keeping you updated, the site clean, and the project on schedule every step of the way.",
+    body: "Our crew gets to work — keeping you updated, the site clean, and the project on schedule every day.",
   },
   {
     num: "04",
     title: "Final Walkthrough",
-    description:
-      "We walk through every detail together. You don't sign off until you're completely satisfied with the result.",
+    body: "We walk through every detail together. You don't sign off until you're completely satisfied.",
   },
 ];
 
@@ -37,31 +33,26 @@ export default function Process() {
         <SectionHeading
           label="How It Works"
           title="Four steps. Zero surprises."
-          description="We've simplified the remodeling process so you can focus on the exciting part — watching your home transform."
+          description="We've streamlined the remodeling process so you can focus on the exciting part — watching your home transform."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step, index) => (
-            <AnimateOnScroll key={step.num} delay={index * 0.12}>
-              <div className="relative group">
-                {/* Connector line on desktop */}
-                {index < steps.length - 1 && (
-                  <div className="hidden lg:block absolute top-5 left-[calc(50%+24px)] w-[calc(100%-48px)] h-px bg-gradient-to-r from-gold-600/20 to-transparent" />
-                )}
+        <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          {/* Horizontal connector line */}
+          <div className="hidden lg:block absolute top-5 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-gold-600/15 to-transparent" />
 
-                {/* Step number */}
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-gold-gradient flex items-center justify-center text-charcoal text-xs font-bold shadow-gold-sm">
-                    {step.num}
-                  </div>
-                  <div className="divider-gold flex-1 opacity-30 lg:hidden" />
+          {steps.map((s, i) => (
+            <AnimateOnScroll key={s.num} delay={i * 0.1}>
+              <div className="relative">
+                {/* Number badge */}
+                <div className="w-10 h-10 rounded-xl bg-gold-shine bg-[length:200%_auto] flex items-center justify-center text-surface text-micro font-bold shadow-glow-sm mb-5 relative z-10">
+                  {s.num}
                 </div>
 
-                <h3 className="text-white font-semibold text-base mb-2">
-                  {step.title}
+                <h3 className="text-body font-semibold text-[var(--text-primary)] mb-2">
+                  {s.title}
                 </h3>
-                <p className="text-neutral-500 text-sm leading-relaxed">
-                  {step.description}
+                <p className="text-caption text-muted leading-relaxed">
+                  {s.body}
                 </p>
               </div>
             </AnimateOnScroll>

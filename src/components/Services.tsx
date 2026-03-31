@@ -20,86 +20,89 @@ const services = [
   {
     icon: MdOutlineKitchen,
     title: "Kitchen Remodeling",
-    description:
-      "Custom cabinetry, quartz countertops, and modern layouts — designed around the way you actually cook and live.",
+    body: "Custom cabinetry, quartz countertops, and modern layouts — designed for the way you actually live.",
+    accent: "from-amber-400/10 to-transparent",
   },
   {
     icon: MdOutlineBathtub,
     title: "Bathroom Remodeling",
-    description:
-      "Walk-in showers, premium tile, and spa-inspired designs that add comfort and serious value to your home.",
+    body: "Walk-in showers, premium tile, and spa-level design that add comfort and real value.",
+    accent: "from-sky-400/10 to-transparent",
   },
   {
     icon: HiOutlineSquares2X2,
     title: "Flooring Installation",
-    description:
-      "Hardwood, tile, luxury vinyl — installed flush and flawless with seamless room-to-room transitions.",
+    body: "Hardwood, tile, luxury vinyl — installed flush and flawless, room to room.",
+    accent: "from-orange-400/10 to-transparent",
   },
   {
     icon: HiOutlinePaintBrush,
-    title: "Interior & Exterior Painting",
-    description:
-      "Clean lines, premium paints, and prep work that makes the finish last years, not months.",
+    title: "Painting",
+    body: "Clean lines, premium paints, and thorough prep that makes the finish last years.",
+    accent: "from-rose-400/10 to-transparent",
   },
   {
     icon: HiOutlineWrenchScrewdriver,
     title: "Drywall & Finishing",
-    description:
-      "Seamless walls, perfect ceilings, and invisible repairs. The kind of work you feel but don't see.",
+    body: "Seamless walls, invisible repairs. The kind of craft you feel but never see.",
+    accent: "from-violet-400/10 to-transparent",
   },
   {
     icon: MdOutlineRoofing,
     title: "Roofing",
-    description:
-      "From minor leak repairs to full replacements — built to protect your home through every season.",
+    body: "From minor leak fixes to full replacements — built to protect through every season.",
+    accent: "from-emerald-400/10 to-transparent",
   },
   {
     icon: HiOutlineHome,
     title: "Home Renovations",
-    description:
-      "Complete room transformations that modernize, open up, and revitalize every corner of your house.",
+    body: "Complete room transformations that modernize and revitalize every corner.",
+    accent: "from-teal-400/10 to-transparent",
   },
   {
     icon: MdOutlineConstruction,
     title: "Residential Construction",
-    description:
-      "Full-scale builds and additions from foundation to finish — quality homes you'll love for decades.",
+    body: "Full-scale builds and additions from foundation to finish, made to last decades.",
+    accent: "from-gold-400/10 to-transparent",
   },
 ];
 
 export default function Services() {
   return (
     <section id="services" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-50/40 to-charcoal" />
+      <div className="absolute inset-0 bg-gradient-to-b from-surface via-surface-50/30 to-surface" />
 
       <div className="container-max relative z-10">
         <SectionHeading
           label="Services"
           title="Everything your home needs. One team."
-          description="From minor upgrades to major renovations — we handle the full scope so you deal with one crew, one timeline, and zero headaches."
+          description="From minor upgrades to full renovations — one crew, one timeline, zero headaches."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map((service, index) => (
-            <AnimateOnScroll
-              key={service.title}
-              delay={index * 0.06}
-              className="h-full"
-            >
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {services.map((s, i) => (
+            <AnimateOnScroll key={s.title} delay={i * 0.05} className="h-full">
               <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25 }}
-                className="card-glass card-glass-hover p-5 h-full flex flex-col group cursor-default"
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.2 }}
+                className="card card-hover p-5 h-full flex flex-col group cursor-default relative overflow-hidden"
               >
-                <div className="w-10 h-10 rounded-xl bg-gold-500/[0.07] border border-gold-600/10 flex items-center justify-center mb-4 group-hover:bg-gold-500/15 group-hover:border-gold-500/25 transition-all duration-300">
-                  <service.icon className="w-5 h-5 text-gold-500" />
+                {/* Colored glow on hover */}
+                <div
+                  className={`absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-radial ${s.accent} opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-500`}
+                />
+
+                <div className="relative z-10 flex flex-col h-full">
+                  <div className="w-10 h-10 rounded-xl bg-gold-400/[0.06] border border-accent flex items-center justify-center mb-4 group-hover:bg-gold-400/[0.12] group-hover:border-gold-400/20 transition-all duration-300">
+                    <s.icon className="w-5 h-5 text-gold-400" />
+                  </div>
+                  <h3 className="text-body font-semibold text-[var(--text-primary)] mb-2 group-hover:text-gold-300 transition-colors duration-300">
+                    {s.title}
+                  </h3>
+                  <p className="text-caption text-muted leading-relaxed flex-1">
+                    {s.body}
+                  </p>
                 </div>
-                <h3 className="text-white font-semibold text-[15px] mb-2 group-hover:text-gold-400 transition-colors duration-300">
-                  {service.title}
-                </h3>
-                <p className="text-neutral-500 text-[13px] leading-relaxed flex-1">
-                  {service.description}
-                </p>
               </motion.div>
             </AnimateOnScroll>
           ))}

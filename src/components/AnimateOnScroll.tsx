@@ -3,37 +3,39 @@
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
-interface AnimateOnScrollProps {
+interface Props {
   children: ReactNode;
   className?: string;
   delay?: number;
   direction?: "up" | "down" | "left" | "right" | "none";
-  duration?: number;
 }
+
+const offsets = {
+  up: { y: 24, x: 0 },
+  down: { y: -24, x: 0 },
+  left: { y: 0, x: 24 },
+  right: { y: 0, x: -24 },
+  none: { y: 0, x: 0 },
+};
 
 export default function AnimateOnScroll({
   children,
   className = "",
   delay = 0,
   direction = "up",
-  duration = 0.7,
-}: AnimateOnScrollProps) {
-  const offsets = {
-    up: { y: 30, x: 0 },
-    down: { y: -30, x: 0 },
-    left: { y: 0, x: 30 },
-    right: { y: 0, x: -30 },
-    none: { y: 0, x: 0 },
-  };
-
+}: Props) {
   const { x, y } = offsets[direction];
 
   return (
     <motion.div
       initial={{ opacity: 0, x, y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{
+        duration: 0.7,
+        delay,
+        ease: [0.16, 1, 0.3, 1], // custom spring-like ease
+      }}
       className={className}
     >
       {children}

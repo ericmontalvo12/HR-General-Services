@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --gold-primary: #D4AF37;
+  --gold-muted: #A67F1E;
+  --gold-bright: #F0D060;
+  --surface: #07070A;
+  --surface-raised: #111116;
+  --surface-overlay: #15151A;
+  --text-primary: #F0EDE6;
+  --text-secondary: #8A8A96;
+  --text-tertiary: #55555F;
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-accent: rgba(212, 175, 55, 0.12);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -9,106 +23,152 @@
   }
 
   body {
-    @apply bg-charcoal text-white antialiased;
+    @apply bg-surface text-[var(--text-primary)] antialiased;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #07070A 0%, #0A0A0E 100%);
   }
 
   ::selection {
-    @apply bg-gold-500/30 text-white;
+    background: rgba(212, 175, 55, 0.25);
+    color: #F0EDE6;
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
-
   ::-webkit-scrollbar-track {
-    @apply bg-charcoal;
+    background: transparent;
   }
-
   ::-webkit-scrollbar-thumb {
-    @apply bg-gold-600/50 rounded-full;
+    background: rgba(196, 155, 42, 0.3);
+    border-radius: 100px;
   }
-
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gold-500;
+    background: rgba(196, 155, 42, 0.5);
   }
 }
 
 @layer components {
+  /* ---- Typography ---- */
   .gold-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
-      135deg,
-      #c49a2f 0%,
-      #f0d060 40%,
-      #ffd700 55%,
-      #f0d060 70%,
-      #c49a2f 100%
+      110deg,
+      #A67F1E 0%,
+      #D4AF37 25%,
+      #F0D060 45%,
+      #FFEAA0 55%,
+      #F0D060 65%,
+      #D4AF37 85%,
+      #A67F1E 100%
     );
   }
 
+  .text-muted {
+    color: var(--text-secondary);
+  }
+
+  .text-faint {
+    color: var(--text-tertiary);
+  }
+
+  /* ---- Layout ---- */
   .section-padding {
-    @apply py-24 md:py-32 px-5 sm:px-8 lg:px-10;
+    @apply py-24 md:py-32 lg:py-36 px-5 sm:px-8 lg:px-10;
   }
 
   .container-max {
-    @apply max-w-7xl mx-auto;
+    @apply max-w-[1200px] mx-auto;
   }
 
-  .btn-primary {
-    @apply relative inline-flex items-center justify-center px-7 py-3
-           font-semibold text-sm text-charcoal rounded-xl overflow-hidden
-           transition-all duration-300 hover:shadow-gold hover:scale-[1.02]
-           active:scale-[0.98] tracking-wide;
+  /* ---- Borders ---- */
+  .border-subtle {
+    border-color: var(--border-subtle);
+  }
+
+  .border-accent {
+    border-color: var(--border-accent);
+  }
+
+  /* ---- Buttons ---- */
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center font-semibold
+           rounded-xl overflow-hidden transition-all duration-300
+           hover:shadow-glow hover:scale-[1.02] active:scale-[0.98];
     background-image: linear-gradient(
-      135deg,
-      #c49a2f 0%,
-      #e8c84a 30%,
-      #ffd700 55%,
-      #e8c84a 80%,
-      #c49a2f 100%
+      110deg,
+      #A67F1E 0%,
+      #C49B2A 25%,
+      #D4AF37 50%,
+      #C49B2A 75%,
+      #A67F1E 100%
     );
     background-size: 200% auto;
+    color: #07070A;
   }
-
-  .btn-primary:hover {
+  .btn-gold:hover {
     background-position: right center;
   }
 
-  .btn-outline {
-    @apply inline-flex items-center justify-center px-7 py-3
-           font-semibold text-sm text-gold-400 rounded-xl
-           border border-gold-600/30
-           transition-all duration-300
-           hover:border-gold-500/60 hover:bg-gold-500/[0.06]
-           active:scale-[0.98] tracking-wide;
+  .btn-ghost {
+    @apply inline-flex items-center justify-center font-semibold
+           rounded-xl transition-all duration-300
+           border border-[var(--border-accent)]
+           text-gold-400 hover:bg-gold-400/[0.06]
+           hover:border-gold-400/25 active:scale-[0.98];
   }
 
-  .card-glass {
-    @apply bg-white/[0.03] backdrop-blur-md rounded-2xl
-           border border-white/[0.06]
-           transition-all duration-500;
+  /* ---- Cards ---- */
+  .card {
+    @apply rounded-2xl border transition-all duration-500;
+    background: rgba(255, 255, 255, 0.02);
+    border-color: var(--border-subtle);
+    backdrop-filter: blur(12px);
   }
 
-  .card-glass-hover {
-    @apply hover:bg-white/[0.06] hover:border-gold-500/20 hover:shadow-gold-sm;
+  .card-hover {
+    @apply hover:border-[var(--border-accent)] hover:shadow-glow-sm;
+    &:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
   }
 
-  .section-label {
-    @apply inline-flex items-center gap-2 text-gold-500 text-xs font-semibold
-           tracking-[0.2em] uppercase mb-4;
+  .card-elevated {
+    @apply rounded-2xl border shadow-elevated;
+    background: rgba(17, 17, 22, 0.9);
+    border-color: var(--border-subtle);
+    backdrop-filter: blur(20px);
   }
 
-  .section-title {
-    @apply font-display text-3xl sm:text-4xl lg:text-5xl font-bold
-           text-white leading-[1.15] mb-5;
+  /* ---- Section Labels ---- */
+  .label-gold {
+    @apply inline-flex items-center gap-2.5
+           text-micro font-semibold uppercase tracking-[0.18em] text-gold-400;
   }
 
-  .section-desc {
-    @apply text-neutral-400 text-base sm:text-lg leading-relaxed max-w-2xl;
+  .label-gold::before {
+    content: '';
+    @apply block w-8 h-px bg-gold-matte;
   }
 
-  .divider-gold {
-    @apply w-12 h-px;
-    background: linear-gradient(90deg, #c49a2f, #ffd700, #c49a2f);
+  /* ---- Dividers ---- */
+  .hr-gold {
+    @apply h-px border-0;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    opacity: 0.15;
+  }
+
+  /* ---- Atmospheric ---- */
+  .glow-orb {
+    @apply absolute rounded-full blur-[120px] pointer-events-none;
+    background: radial-gradient(circle, rgba(196, 155, 42, 0.08) 0%, transparent 70%);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 72px 72px;
   }
 }

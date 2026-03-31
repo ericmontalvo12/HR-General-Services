@@ -1,124 +1,136 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimateOnScroll from "./AnimateOnScroll";
 import SectionHeading from "./SectionHeading";
-import { HiChevronLeft, HiChevronRight } from "react-icons/hi2";
 
-const testimonials = [
+const reviews = [
   {
     name: "Maria & David Thompson",
     project: "Kitchen Remodel",
-    text: "Our kitchen was stuck in the '90s. HR General Services gave us a space that looks like it belongs in a magazine — and they finished two days early. Genuinely the best contractor experience we've ever had.",
     initials: "MT",
+    text: "Our kitchen was stuck in the '90s. HR General Services gave us a space that looks like it belongs in a magazine — and they finished two days early. Genuinely the best contractor experience we've ever had.",
   },
   {
     name: "James Rodriguez",
     project: "Bathroom Renovation",
-    text: "From the first consultation to the final walkthrough, everything was seamless. They kept us informed every single day and the craftsmanship is flawless. Our new bathroom is the best room in the house.",
     initials: "JR",
+    text: "From the first consultation to the final walkthrough, everything was seamless. They kept us informed every single day and the craftsmanship is flawless. Our bathroom is now the best room in the house.",
   },
   {
     name: "Sarah & Michael Chen",
     project: "Whole-Home Remodel",
-    text: "We trusted them with a full renovation and they exceeded every expectation. The communication was incredible, the crew was respectful, and the result is stunning. Worth every penny.",
     initials: "SC",
+    text: "We trusted them with a full renovation and they exceeded every expectation. Communication was incredible, the crew was respectful, and the result is stunning. Worth every penny.",
   },
   {
     name: "Linda Patterson",
     project: "Flooring & Painting",
-    text: "They replaced all our flooring and repainted the entire interior in under two weeks. The team was courteous, kept everything spotless, and the quality is outstanding. Fair pricing too.",
     initials: "LP",
+    text: "They replaced all our flooring and repainted the entire interior in under two weeks. Courteous team, spotless job site, outstanding quality, fair pricing. What more could you ask for?",
   },
 ];
 
 export default function Testimonials() {
-  const [current, setCurrent] = useState(0);
-  const prev = () => setCurrent((c) => (c === 0 ? testimonials.length - 1 : c - 1));
-  const next = () => setCurrent((c) => (c === testimonials.length - 1 ? 0 : c + 1));
+  const [idx, setIdx] = useState(0);
+  const go = useCallback(
+    (dir: 1 | -1) =>
+      setIdx((c) => (c + dir + reviews.length) % reviews.length),
+    []
+  );
+
+  // Auto-advance
+  useEffect(() => {
+    const t = setInterval(() => go(1), 8000);
+    return () => clearInterval(t);
+  }, [go]);
 
   return (
     <section className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal via-charcoal-50/20 to-charcoal" />
+      <div className="absolute inset-0 bg-gradient-to-b from-surface via-surface-50/20 to-surface" />
 
       <div className="container-max relative z-10">
         <SectionHeading
           label="Testimonials"
           title="Homeowners don't hold back."
-          description="Don't take our word for it — hear from the families who trusted us with their biggest investment."
+          description="Don't take our word for it — hear from families who trusted us with their biggest investment."
         />
 
         <AnimateOnScroll className="max-w-3xl mx-auto">
-          <div className="card-glass p-8 sm:p-10 relative">
-            {/* Gold top accent */}
-            <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/20 to-transparent" />
+          <div className="card p-8 sm:p-12 relative overflow-hidden">
+            {/* Top accent */}
+            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-400/20 to-transparent" />
+
+            {/* Large decorative quote mark */}
+            <span className="absolute top-4 left-6 font-display text-[7rem] leading-none text-gold-400/[0.05] select-none pointer-events-none">
+              &ldquo;
+            </span>
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={current}
-                initial={{ opacity: 0, y: 16 }}
+                key={idx}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.35 }}
-                className="text-center"
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="text-center relative z-10"
               >
-                {/* Stars */}
-                <div className="flex justify-center gap-0.5 mb-6 text-gold-500 text-sm">
-                  {"★★★★★"}
-                </div>
+                <p className="text-gold-400 text-caption mb-6">★★★★★</p>
 
-                {/* Quote */}
-                <p className="text-neutral-300 text-base sm:text-lg leading-relaxed mb-8">
-                  &ldquo;{testimonials[current].text}&rdquo;
-                </p>
+                <blockquote className="text-body-lg text-[var(--text-primary)]/90 leading-relaxed mb-8 font-display italic">
+                  &ldquo;{reviews[idx].text}&rdquo;
+                </blockquote>
 
-                {/* Author */}
                 <div className="flex flex-col items-center">
-                  <div className="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center text-charcoal text-xs font-bold mb-3">
-                    {testimonials[current].initials}
+                  <div className="w-10 h-10 rounded-full bg-gold-matte flex items-center justify-center text-surface text-micro font-bold mb-2.5">
+                    {reviews[idx].initials}
                   </div>
-                  <p className="text-white font-semibold text-sm">
-                    {testimonials[current].name}
+                  <p className="text-body font-semibold text-[var(--text-primary)]">
+                    {reviews[idx].name}
                   </p>
-                  <p className="text-gold-500/70 text-xs mt-0.5">
-                    {testimonials[current].project}
+                  <p className="text-caption text-gold-500/60 mt-0.5">
+                    {reviews[idx].project}
                   </p>
                 </div>
               </motion.div>
             </AnimatePresence>
 
-            {/* Nav */}
-            <div className="flex justify-center items-center gap-4 mt-8">
+            {/* Navigation */}
+            <div className="flex justify-center items-center gap-3 mt-10 relative z-10">
               <button
-                onClick={prev}
-                className="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center text-neutral-500 hover:text-white hover:border-white/20 transition-all duration-200"
+                onClick={() => go(-1)}
+                className="w-8 h-8 rounded-lg border border-subtle flex items-center justify-center text-faint hover:text-[var(--text-primary)] hover:border-white/10 transition-all"
                 aria-label="Previous"
               >
-                <HiChevronLeft className="w-4 h-4" />
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
               </button>
 
               <div className="flex gap-1.5">
-                {testimonials.map((_, i) => (
+                {reviews.map((_, i) => (
                   <button
                     key={i}
-                    onClick={() => setCurrent(i)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      i === current
-                        ? "w-6 bg-gold-500"
-                        : "w-1.5 bg-white/10 hover:bg-white/20"
+                    onClick={() => setIdx(i)}
+                    className={`h-1 rounded-full transition-all duration-400 ${
+                      i === idx
+                        ? "w-6 bg-gold-400"
+                        : "w-1.5 bg-white/[0.08] hover:bg-white/[0.15]"
                     }`}
-                    aria-label={`Testimonial ${i + 1}`}
+                    aria-label={`Review ${i + 1}`}
                   />
                 ))}
               </div>
 
               <button
-                onClick={next}
-                className="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center text-neutral-500 hover:text-white hover:border-white/20 transition-all duration-200"
+                onClick={() => go(1)}
+                className="w-8 h-8 rounded-lg border border-subtle flex items-center justify-center text-faint hover:text-[var(--text-primary)] hover:border-white/10 transition-all"
                 aria-label="Next"
               >
-                <HiChevronRight className="w-4 h-4" />
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
               </button>
             </div>
           </div>

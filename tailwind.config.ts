@@ -10,76 +10,88 @@ const config: Config = {
     extend: {
       colors: {
         gold: {
-          50: "#FDF8EC",
-          100: "#FAF0D0",
-          200: "#F5E0A0",
-          300: "#EFD070",
-          400: "#E8C040",
-          500: "#D4A843",
-          600: "#B8860B",
-          700: "#946C09",
-          800: "#705107",
-          900: "#4C3704",
+          50: "#FBF5E4",
+          100: "#F5E7BF",
+          200: "#EDDA96",
+          300: "#E2C86A",
+          400: "#D4AF37",
+          500: "#C49B2A",
+          600: "#A67F1E",
+          700: "#836417",
+          800: "#604A11",
+          900: "#3D2F0B",
         },
-        charcoal: {
-          DEFAULT: "#09090B",
-          50: "#18181B",
-          100: "#141416",
-          200: "#111113",
-          300: "#0D0D0F",
-          400: "#09090B",
-        },
-        neutral: {
-          350: "#B0B0B8",
-          450: "#8A8A96",
+        surface: {
+          DEFAULT: "#07070A",
+          50: "#15151A",
+          100: "#111116",
+          200: "#0D0D11",
+          300: "#0A0A0E",
+          400: "#07070A",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-        display: ["Playfair Display", "Georgia", "serif"],
+        sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        display: ['"Cormorant Garamond"', "Georgia", "serif"],
       },
       fontSize: {
-        "display-xl": ["4.5rem", { lineHeight: "1.08", letterSpacing: "-0.03em" }],
-        "display-lg": ["3.5rem", { lineHeight: "1.1", letterSpacing: "-0.025em" }],
-        "display-md": ["2.5rem", { lineHeight: "1.15", letterSpacing: "-0.02em" }],
-        "display-sm": ["1.875rem", { lineHeight: "1.2", letterSpacing: "-0.015em" }],
+        "hero": ["clamp(3rem, 6.5vw, 5.5rem)", { lineHeight: "1.02", letterSpacing: "-0.04em" }],
+        "heading-1": ["clamp(2.25rem, 4vw, 3.5rem)", { lineHeight: "1.08", letterSpacing: "-0.03em" }],
+        "heading-2": ["clamp(1.75rem, 3vw, 2.5rem)", { lineHeight: "1.12", letterSpacing: "-0.02em" }],
+        "heading-3": ["1.375rem", { lineHeight: "1.2", letterSpacing: "-0.015em" }],
+        "body-lg": ["1.125rem", { lineHeight: "1.7" }],
+        "body": ["0.9375rem", { lineHeight: "1.7" }],
+        "caption": ["0.8125rem", { lineHeight: "1.5" }],
+        "micro": ["0.6875rem", { lineHeight: "1.4", letterSpacing: "0.06em" }],
       },
       boxShadow: {
-        "gold-sm": "0 0 16px rgba(212, 168, 67, 0.08)",
-        gold: "0 0 30px rgba(212, 168, 67, 0.12)",
-        "gold-lg": "0 0 50px rgba(212, 168, 67, 0.15)",
-        "gold-glow": "0 0 80px rgba(212, 168, 67, 0.08)",
-        "inner-glow": "inset 0 1px 0 0 rgba(255, 255, 255, 0.05)",
+        "glow-sm": "0 0 20px -4px rgba(196, 155, 42, 0.12)",
+        "glow": "0 0 40px -8px rgba(196, 155, 42, 0.15)",
+        "glow-lg": "0 0 80px -12px rgba(196, 155, 42, 0.12)",
+        "glow-intense": "0 0 60px 0px rgba(196, 155, 42, 0.2)",
+        "elevated": "0 24px 48px -12px rgba(0, 0, 0, 0.5)",
+        "elevated-sm": "0 8px 24px -4px rgba(0, 0, 0, 0.4)",
       },
       backgroundImage: {
-        "gold-gradient":
-          "linear-gradient(135deg, #c49a2f 0%, #e8c84a 30%, #ffd700 55%, #e8c84a 80%, #c49a2f 100%)",
-        "dark-gradient":
-          "linear-gradient(180deg, #09090B 0%, #111113 50%, #09090B 100%)",
-        "radial-gold":
-          "radial-gradient(ellipse at center, rgba(212,168,67,0.06) 0%, transparent 70%)",
-        "radial-gold-subtle":
-          "radial-gradient(ellipse at center, rgba(212,168,67,0.03) 0%, transparent 60%)",
+        "gold-shine":
+          "linear-gradient(110deg, #A67F1E 0%, #D4AF37 20%, #F0D060 40%, #FFEAA0 50%, #F0D060 60%, #D4AF37 80%, #A67F1E 100%)",
+        "gold-matte":
+          "linear-gradient(135deg, #A67F1E 0%, #C49B2A 50%, #A67F1E 100%)",
+        "noise":
+          "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E\")",
       },
       animation: {
-        "fade-in": "fadeIn 0.7s ease-out forwards",
-        "slide-up": "slideUp 0.7s ease-out forwards",
-        "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        float: "float 6s ease-in-out infinite",
+        "reveal": "reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "reveal-slow": "reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "slide-reveal": "slideReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+        "fade-in": "fadeIn 0.6s ease-out forwards",
+        "float": "float 6s ease-in-out infinite",
+        "pulse-gold": "pulseGold 4s ease-in-out infinite",
       },
       keyframes: {
+        reveal: {
+          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        slideReveal: {
+          "0%": { opacity: "0", transform: "translateY(40px) scale(0.98)" },
+          "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
         fadeIn: {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
         },
-        slideUp: {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
         float: {
           "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-8px)" },
+          "50%": { transform: "translateY(-6px)" },
         },
+        pulseGold: {
+          "0%, 100%": { opacity: "0.4" },
+          "50%": { opacity: "0.8" },
+        },
+      },
+      borderRadius: {
+        "4xl": "2rem",
       },
     },
   },
