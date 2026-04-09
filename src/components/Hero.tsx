@@ -21,7 +21,7 @@ function Dashboard() {
     { name: "Kitchen Remodel — Elm St", tag: "In Progress", dot: "bg-gold-400" },
     { name: "Master Bath Renovation", tag: "Completed", dot: "bg-emerald-400" },
     { name: "Hardwood Floor Install", tag: "Starting Mon", dot: "bg-sky-400" },
-    { name: "Exterior Paint — Oak Ave", tag: "Completed", dot: "bg-emerald-400" },
+    { name: "Basement Finishing — Oak Ave", tag: "Completed", dot: "bg-emerald-400" },
   ];
 
   return (
@@ -129,8 +129,9 @@ export default function Hero() {
               variants={item()}
               className="text-body-lg text-muted mt-6 max-w-[480px]"
             >
-              We turn outdated rooms into spaces you love coming home to.
-              Kitchen to rooftop — precision-built, delivered on schedule.
+              We transform the rooms you live in every day — kitchens,
+              bathrooms, living spaces, and more. Interior remodeling done
+              right, delivered on schedule.
             </motion.p>
 
             <motion.div
