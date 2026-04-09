@@ -12,9 +12,11 @@ import {
 import {
   MdOutlineKitchen,
   MdOutlineBathtub,
-  MdOutlineRoofing,
-  MdOutlineConstruction,
 } from "react-icons/md";
+import {
+  HiOutlineCube,
+  HiOutlineRectangleGroup,
+} from "react-icons/hi2";
 
 const services = [
   {
@@ -48,21 +50,21 @@ const services = [
     accent: "from-violet-400/10 to-transparent",
   },
   {
-    icon: MdOutlineRoofing,
-    title: "Roofing",
-    body: "From minor leak fixes to full replacements — built to protect through every season.",
+    icon: HiOutlineRectangleGroup,
+    title: "Interior Trim & Millwork",
+    body: "Crown molding, baseboards, built-ins, and custom carpentry that give every room a polished, finished feel.",
     accent: "from-emerald-400/10 to-transparent",
   },
   {
     icon: HiOutlineHome,
-    title: "Home Renovations",
-    body: "Complete room transformations that modernize and revitalize every corner.",
+    title: "Full Room Renovation",
+    body: "Complete interior transformations that modernize and revitalize every corner of your home.",
     accent: "from-teal-400/10 to-transparent",
   },
   {
-    icon: MdOutlineConstruction,
-    title: "Residential Construction",
-    body: "Full-scale builds and additions from foundation to finish, made to last decades.",
+    icon: HiOutlineCube,
+    title: "Basement Finishing",
+    body: "Transform unfinished space into livable square footage — home offices, gyms, media rooms, and more.",
     accent: "from-gold-400/10 to-transparent",
   },
 ];

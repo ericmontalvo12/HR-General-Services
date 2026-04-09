@@ -4,11 +4,11 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "HR General Services | Residential Construction & Remodeling",
+  title: "HR General Services | Interior Remodeling",
   description:
-    "Premium residential construction and remodeling services. Kitchen remodeling, bathroom renovations, flooring, painting, roofing, and general home improvement. Quality craftsmanship you can trust.",
+    "Premium interior remodeling services. Kitchen remodeling, bathroom renovations, flooring, interior painting, drywall, and full room transformations. Quality craftsmanship you can trust.",
   keywords:
-    "construction, remodeling, home renovation, kitchen remodeling, bathroom remodeling, flooring, painting, roofing, drywall, residential construction",
+    "interior remodeling, home renovation, kitchen remodeling, bathroom remodeling, flooring, interior painting, drywall, basement finishing, room renovation",
 };
 
 export default function RootLayout({

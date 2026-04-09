@@ -21,11 +21,11 @@ const types = [
   "Kitchen Remodeling",
   "Bathroom Remodeling",
   "Flooring Installation",
-  "Painting (Interior / Exterior)",
+  "Interior Painting",
   "Drywall & Finishing",
-  "Roofing",
-  "General Renovation",
-  "Residential Construction",
+  "Interior Trim & Millwork",
+  "Full Room Renovation",
+  "Basement Finishing",
   "Other",
 ];
 
@@ -60,7 +60,7 @@ export default function Contact() {
                   HR General Services
                 </h3>
                 <p className="text-caption text-faint">
-                  Construction & Remodeling
+                  Interior Remodeling
                 </p>
               </div>
 

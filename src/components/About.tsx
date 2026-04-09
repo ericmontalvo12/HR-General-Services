@@ -11,7 +11,7 @@ const pillars = [
   {
     icon: HiOutlineSparkles,
     title: "Quality Craftsmanship",
-    body: "Superior materials and meticulous execution — every joint, seam, and finish built to last.",
+    body: "Superior materials and meticulous execution — every joint, seam, and finish crafted to elevate the spaces you live in.",
   },
   {
     icon: HiOutlineShieldCheck,
@@ -47,7 +47,7 @@ export default function About() {
               kitchen, one bathroom, and one handshake at a time.
             </p>
             <p className="text-body text-faint leading-relaxed mb-10">
-              We specialize in residential remodeling and construction —
+              We specialize in interior remodeling —
               from complete kitchen overhauls to precision finishing work.
               Our team treats your home like it&apos;s our own, because your
               satisfaction is how we build our reputation.

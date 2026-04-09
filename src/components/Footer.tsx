@@ -12,10 +12,10 @@ const svc = [
   "Kitchen Remodeling",
   "Bathroom Remodeling",
   "Flooring",
-  "Painting",
+  "Interior Painting",
   "Drywall & Finishing",
-  "Roofing",
-  "Renovations",
+  "Trim & Millwork",
+  "Basement Finishing",
 ];
 
 export default function Footer() {
@@ -34,7 +34,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-caption text-faint leading-relaxed mb-5 max-w-[220px]">
-              Premium residential construction and remodeling. Quality you can see, service you can trust.
+              Premium interior remodeling. Quality you can see, service you can trust.
             </p>
             <div className="flex gap-2">
               {["Fb", "Ig", "G"].map((s) => (
